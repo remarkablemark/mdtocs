@@ -57,7 +57,7 @@
     "jest": "30.5.2",
     "lint-staged": "17.6.3",
     "prettier": "3.10.1",
-    "rollup": "4.69.0",
+    "rollup": "4.69.1",
     "size-limit": "14.3.0",
     "ts-jest": "29.4.15",
     "ts-node": "10.9.2",
