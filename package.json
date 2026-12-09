@@ -55,7 +55,7 @@
     "globals": "17.15.0",
     "husky": "9.1.7",
     "jest": "30.5.2",
-    "lint-staged": "17.6.3",
+    "lint-staged": "17.7.0",
     "prettier": "3.10.2",
     "rollup": "4.70.0",
     "size-limit": "14.3.0",
