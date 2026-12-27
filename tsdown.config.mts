@@ -1,17 +1,18 @@
-import { defineConfig } from 'tsdown';
+import { defineConfig, type UserConfig } from 'tsdown';
 
-const umd = (minify = false) => ({
-  entry: { mdtocs: 'src/index.ts' },
-  format: 'umd' as const,
-  globalName: 'mdtocs',
-  outDir: 'umd',
-  platform: 'neutral' as const,
-  sourcemap: true,
-  minify,
-  outputOptions: {
-    entryFileNames: `mdtocs${minify ? '.min' : ''}.js`,
-  },
-});
+const umd = (minify = false) =>
+  ({
+    entry: { mdtocs: 'src/index.ts' },
+    format: 'umd' as const,
+    globalName: 'mdtocs',
+    outDir: 'umd',
+    platform: 'neutral' as const,
+    sourcemap: true,
+    minify,
+    outputOptions: {
+      entryFileNames: `mdtocs${minify ? '.min' : ''}.js`,
+    },
+  }) satisfies UserConfig;
 
 export default defineConfig([
   {
