@@ -19,6 +19,16 @@ describe('error', () => {
 });
 
 describe('mdtocs', () => {
+  it('numbers duplicate fragments that match object properties', () => {
+    expect(mdtocs('# Constructor\n# Constructor\n# __proto__')).toBe(
+      '- [Constructor](#constructor)\n- [Constructor](#constructor-1)\n- [__proto__](#__proto__)\n',
+    );
+  });
+
+  it('ignores headings in tilde fences but keeps the next heading', () => {
+    expect(mdtocs('~~~sh\n# comment\n~~~\n# API')).toBe('- [API](#api)\n');
+  });
+
   it('returns empty string for markdown with no headings', async () => {
     const markdown = await readFile(
       resolve(__dirname, '__fixtures__/no-headings.md'),
