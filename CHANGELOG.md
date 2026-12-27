@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.8](https://github.com/remarkablemark/mdtocs/compare/v1.0.7...v1.0.8) (2026-12-27)
+
+
+### Bug Fixes
+
+* flatten inline Markdown in headings ([#1154](https://github.com/remarkablemark/mdtocs/issues/1154)) ([f8eb3d2](https://github.com/remarkablemark/mdtocs/commit/f8eb3d266898ca0711e49dc2c4bae37c8319d0f8))
+
 ## [1.0.7](https://github.com/remarkablemark/mdtocs/compare/v1.0.6...v1.0.7) (2026-12-27)
 
 
