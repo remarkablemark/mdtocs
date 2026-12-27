@@ -8,7 +8,7 @@ const noop = () => {};
 
 describe('error', () => {
   it.each([undefined, null, 0, 1, {}, [], noop, new Date(), Symbol()])(
-    'throws when first argument=%p',
+    'throws when first argument=%s',
     (value) => {
       expect(() => {
         mdtocs(value as string);

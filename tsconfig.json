@@ -4,7 +4,7 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "strict": true,
-    "types": ["jest", "node"],
+    "types": ["node", "vitest/globals"],
     "noEmit": true
   },
   "include": ["__tests__", "src", "*.mts", "*.ts"]
