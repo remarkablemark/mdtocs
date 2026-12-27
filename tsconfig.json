@@ -7,5 +7,5 @@
     "types": ["jest", "node"],
     "noEmit": true
   },
-  "include": ["__tests__", "src", "rollup.config.mjs", "*.mts", "*.ts"]
+  "include": ["__tests__", "src", "*.mts", "*.ts"]
 }

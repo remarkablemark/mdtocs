@@ -27,9 +27,7 @@ export default defineConfig([
 
     languageOptions: {
       parserOptions: {
-        projectService: {
-          allowDefaultProject: ['rollup.config.mjs'],
-        },
+        projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
     },
