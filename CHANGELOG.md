@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.7](https://github.com/remarkablemark/mdtocs/compare/v1.0.6...v1.0.7) (2026-12-27)
+
+
+### Bug Fixes
+
+* handle inherited fragment names and matching Markdown fences ([#1149](https://github.com/remarkablemark/mdtocs/issues/1149)) ([085fd2f](https://github.com/remarkablemark/mdtocs/commit/085fd2f07e6347891112194a00f8fe1faea3bd32)), refs [#1107](https://github.com/remarkablemark/mdtocs/issues/1107)
+
 ## [1.0.6](https://github.com/remarkablemark/mdtocs/compare/v1.0.5...v1.0.6) (2026-07-30)
 
 
