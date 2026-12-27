@@ -20,7 +20,7 @@ export function parse(markdown: string): Heading[] {
     return [];
   }
 
-  const fragments: Fragments = {};
+  const fragments: Fragments = Object.create(null);
   const initialValue: Heading[] = [];
 
   return headings.reduce((accumulator, heading) => {
