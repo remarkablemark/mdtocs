@@ -13,7 +13,11 @@ const config = (minify = false) => ({
     sourcemap: true,
   },
   plugins: [
-    typescript({ module: 'es2015', moduleResolution: 'bundler' }),
+    typescript({
+      include: 'src/**/*.ts',
+      module: 'es2015',
+      moduleResolution: 'bundler',
+    }),
     minify && terser(),
   ],
 });
