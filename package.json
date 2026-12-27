@@ -12,7 +12,7 @@
   "main": "cjs/index.js",
   "scripts": {
     "build": "tsdown",
-    "clean": "rm -rf cjs umd",
+    "clean": "rm -rf cjs coverage umd",
     "lint": "eslint .",
     "lint:fix": "npm run lint -- --fix",
     "lint:tsc": "tsc",
