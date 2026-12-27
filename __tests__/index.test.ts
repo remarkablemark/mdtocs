@@ -19,9 +19,81 @@ describe('error', () => {
 
 describe('mdtocs', () => {
   it('numbers duplicate fragments that match object properties', () => {
-    expect(mdtocs('# Constructor\n# Constructor\n# __proto__')).toBe(
-      '- [Constructor](#constructor)\n- [Constructor](#constructor-1)\n- [__proto__](#__proto__)\n',
+    expect(mdtocs('# Constructor\n# Constructor\n# \\_\\_proto\\_\\_')).toBe(
+      '- [Constructor](#constructor)\n- [Constructor](#constructor-1)\n- [\\_\\_proto\\_\\_](#__proto__)\n',
     );
+  });
+
+  it.each([
+    [
+      'inline link',
+      '# [Link](https://example.com) heading',
+      '- [Link heading](#link-heading)\n',
+    ],
+    [
+      'link with parentheses',
+      '# [Link](https://en.wikipedia.org/wiki/Foo_(bar))',
+      '- [Link](#link)\n',
+    ],
+    ['reference link', '# [Link][ref]', '- [Link](#link)\n'],
+    [
+      'autolink',
+      '# Autolink <https://example.com> heading',
+      '- [Autolink https://example.com heading](#autolink-httpsexamplecom-heading)\n',
+    ],
+    [
+      'image',
+      '# ![alt text](image.png) heading',
+      '- [alt text heading](#alt-text-heading)\n',
+    ],
+    [
+      'linked image',
+      '# [![alt](image.png)](https://example.com) heading',
+      '- [alt heading](#alt-heading)\n',
+    ],
+    [
+      'underscore italic',
+      '# _Italic_ heading',
+      '- [_Italic_ heading](#italic-heading)\n',
+    ],
+    [
+      'underscore bold',
+      '# __Bold__ and _italic_',
+      '- [__Bold__ and _italic_](#bold-and-italic)\n',
+    ],
+    [
+      'underscore inside emphasis',
+      '# _foo_bar_ heading',
+      '- [_foo_bar_ heading](#foo_bar-heading)\n',
+    ],
+    [
+      'mid-string emphasis',
+      '# a _middle_ b',
+      '- [a _middle_ b](#a-middle-b)\n',
+    ],
+    ['unmatched underscore', '# _unmatched', '- [_unmatched](#_unmatched)\n'],
+    [
+      'intraword double underscore',
+      '# foo__bar__',
+      '- [foo__bar__](#foo__bar__)\n',
+    ],
+    [
+      'literal underscore',
+      '# foo_bar heading',
+      '- [foo_bar heading](#foo_bar-heading)\n',
+    ],
+    [
+      'escaped underscore',
+      '# \\_escaped\\_ heading',
+      '- [\\_escaped\\_ heading](#_escaped_-heading)\n',
+    ],
+    [
+      'combined formatting',
+      '# **Bold** *italic* [link](https://example.com) ![image](image.png)',
+      '- [**Bold** *italic* link image](#bold-italic-link-image)\n',
+    ],
+  ])('normalizes %s heading', (_name, markdown, expected) => {
+    expect(mdtocs(markdown)).toBe(expected);
   });
 
   it('ignores headings in tilde fences but keeps the next heading', () => {

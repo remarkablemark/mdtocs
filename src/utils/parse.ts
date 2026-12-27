@@ -1,7 +1,9 @@
 import {
+  AUTOLINK_REGEX,
   HEADING_REGEX,
   HEADINGS_REGEX,
   HYPHEN,
+  INLINE_MARKDOWN_REGEX,
   INVALID_FRAGMENT_REGEX,
   WHITESPACE_REGEX,
 } from '../constants';
@@ -79,11 +81,26 @@ function getHeadingLevelAndText(heading: string): [] | [number, string] {
     text = headingText.trim();
   }
 
+  text = normalize(text);
+
   if (!text) {
     return [];
   }
 
   return [level, text];
+}
+
+/**
+ * Flattens inline Markdown links, images, and autolinks to their visible text.
+ *
+ * @param text - The heading text.
+ * @returns - The normalized text.
+ */
+function normalize(text: string): string {
+  return text
+    .replace(INLINE_MARKDOWN_REGEX, '$1')
+    .replace(INLINE_MARKDOWN_REGEX, '$1')
+    .replace(AUTOLINK_REGEX, '$1');
 }
 
 /**
@@ -94,7 +111,7 @@ function getHeadingLevelAndText(heading: string): [] | [number, string] {
  * @returns - The fragment.
  */
 function createFragment(text: string, fragments: Fragments): string {
-  const fragment = text
+  const fragment = stripEmphasis(text)
     .toLowerCase()
     .split(WHITESPACE_REGEX)
     .join('-')
@@ -109,4 +126,43 @@ function createFragment(text: string, fragments: Fragments): string {
 
   fragments[fragment] = 1;
   return fragment;
+}
+
+/**
+ * Strips paired underscore emphasis delimiters in a single linear pass.
+ *
+ * @param text - The heading text.
+ * @returns - The text without paired emphasis underscores.
+ */
+function stripEmphasis(text: string): string {
+  const chars = text.split('');
+  let openStart = -1;
+  let openEnd = -1;
+
+  for (let index = 0; index < text.length;) {
+    if (text[index] !== '_' || text[index - 1] === '\\') {
+      index++;
+      continue;
+    }
+
+    let end = index + 1;
+    while (text[end] === '_') {
+      end++;
+    }
+
+    if (openStart < 0) {
+      if (index === 0 || !/[\\\w]/.test(text[index - 1])) {
+        openStart = index;
+        openEnd = end;
+      }
+    } else if (end === text.length || !/[\\\w]/.test(text[end])) {
+      chars.fill('', openStart, openEnd);
+      chars.fill('', index, end);
+      openStart = -1;
+    }
+
+    index = end;
+  }
+
+  return chars.join('');
 }
