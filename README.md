@@ -12,7 +12,7 @@
 mdtocs(string)
 ```
 
-This library uses [regex](https://developer.mozilla.org/docs/Web/JavaScript/Guide/Regular_Expressions) to parse [Markdown headings](https://www.markdownguide.org/basic-syntax/#headings). As a result, edge cases like headings with links and images won't be generated correctly. Inspired by the [blog post](https://b.remarkabl.org/3rgdgCk).
+This library uses [regex](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions) to parse [Markdown headings](https://www.markdownguide.org/basic-syntax/#headings). Inspired by the [blog post](https://b.remarkabl.org/3rgdgCk).
 
 #### Example
 
@@ -21,7 +21,7 @@ const { mdtocs } = require('mdtocs');
 mdtocs('# Hello, World!'); // '- [Hello, World!](#hello-world)'
 ```
 
-[Site](https://b.remarkabl.org/mdtocs) | [JSFiddle](https://jsfiddle.net/remarkablemark/dr03pLxn/)
+[Demo](https://b.remarkabl.org/mdtocs) | [JSFiddle](https://jsfiddle.net/remarkablemark/dr03pLxn/)
 
 ## Install
 
