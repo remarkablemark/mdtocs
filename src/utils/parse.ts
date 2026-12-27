@@ -20,7 +20,7 @@ export function parse(markdown: string): Heading[] {
     return [];
   }
 
-  const fragments: Fragments = Object.create(null);
+  const fragments = Object.create(null) as Fragments;
   const initialValue: Heading[] = [];
 
   return headings.reduce((accumulator, heading) => {
@@ -104,7 +104,7 @@ function createFragment(text: string, fragments: Fragments): string {
 
   if (count) {
     fragments[fragment]++;
-    return fragment + HYPHEN + count;
+    return fragment + HYPHEN + String(count);
   }
 
   fragments[fragment] = 1;

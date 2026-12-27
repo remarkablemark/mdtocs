@@ -6,12 +6,12 @@
   "main": "cjs/index.js",
   "scripts": {
     "build": "npm run build:cjs && npm run build:umd",
-    "build:cjs": "tsc --declaration --outDir cjs",
+    "build:cjs": "tsc --project tsconfig.build.json",
     "build:umd": "rollup --config",
     "clean": "rm -rf cjs umd",
     "lint": "eslint .",
     "lint:fix": "npm run lint -- --fix",
-    "lint:tsc": "tsc --noEmit",
+    "lint:tsc": "tsc",
     "prepare": "husky",
     "prepublishOnly": "npm run lint && npm test && npm run clean && npm run build",
     "size": "npm run build && size-limit",
@@ -39,15 +39,11 @@
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "@eslint/compat": "2.1.1",
-    "@eslint/eslintrc": "3.3.7",
     "@eslint/js": "10.0.1",
     "@rollup/plugin-terser": "1.1.0",
     "@rollup/plugin-typescript": "12.4.0",
     "@size-limit/preset-small-lib": "14.3.0",
     "@types/jest": "30.0.0",
-    "@typescript-eslint/eslint-plugin": "8.77.0",
-    "@typescript-eslint/parser": "8.77.0",
     "eslint": "10.17.0",
     "eslint-plugin-prettier": "5.5.7",
     "eslint-plugin-simple-import-sort": "14.0.0",
@@ -62,7 +58,8 @@
     "ts-jest": "29.4.15",
     "ts-node": "10.9.2",
     "tslib": "2.9.1",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
   },
   "files": [
     "cjs/",

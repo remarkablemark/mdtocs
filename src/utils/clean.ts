@@ -19,7 +19,7 @@ export function clean(markdown: string): string {
         return BLANK;
       }
 
-      if (match && (match[1][0] === '~' || !match[2].includes('`'))) {
+      if (match && (match[1].startsWith('~') || !match[2].includes('`'))) {
         fence = match[1];
         return BLANK;
       }
