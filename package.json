@@ -2,7 +2,13 @@
   "name": "mdtocs",
   "version": "1.0.6",
   "description": "Markdown table of contents generator.",
-  "author": "Mark <mark@remarkablemark.org>",
+  "author": "Mark <mark@remarkablemark.org> (https://remarkabl.org)",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/remarkablemark"
+    }
+  ],
   "main": "cjs/index.js",
   "scripts": {
     "build": "npm run build:cjs && npm run build:umd",
