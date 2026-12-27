@@ -23,6 +23,13 @@ export default defineConfig([
     dts: { sourcemap: true },
     sourcemap: true,
   },
+  {
+    entry: ['src/index.ts'],
+    format: 'esm',
+    outDir: 'esm',
+    dts: { sourcemap: true },
+    sourcemap: true,
+  },
   umd(),
   umd(true),
 ]);
