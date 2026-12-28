@@ -3,7 +3,7 @@
 [![NPM](https://nodei.co/npm/mdtocs.png)](https://www.npmjs.com/package/mdtocs)
 
 [![NPM version](https://img.shields.io/npm/v/mdtocs.svg)](https://www.npmjs.com/package/mdtocs)
-[![build](https://github.com/remarkablemark/mdtocs/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablemark/mdtocs/actions/workflows/build.yml)
+[![test](https://github.com/remarkablemark/mdtocs/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablemark/mdtocs/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/remarkablemark/mdtocs/branch/master/graph/badge.svg?token=IK2QDLEOVB)](https://codecov.io/gh/remarkablemark/mdtocs)
 
 [Markdown](https://wikipedia.org/wiki/Markdown) table of contents generator:
