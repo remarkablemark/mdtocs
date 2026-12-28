@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/remarkablemark/mdtocs/compare/v1.1.0...v1.2.0) (2026-12-28)
+
+
+### Features
+
+* add CLI ([#1158](https://github.com/remarkablemark/mdtocs/issues/1158)) ([fb0e436](https://github.com/remarkablemark/mdtocs/commit/fb0e4367f728185ee26e2516b34ae088ec5f2580))
+
 ## [1.1.0](https://github.com/remarkablemark/mdtocs/compare/v1.0.8...v1.1.0) (2026-12-27)
 
 
