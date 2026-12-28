@@ -14,14 +14,22 @@ mdtocs(string)
 
 This library uses [regex](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions) to parse [Markdown headings](https://www.markdownguide.org/basic-syntax/#headings). Inspired by the [blog post](https://b.remarkabl.org/3rgdgCk).
 
-#### Example
+[Demo](https://b.remarkabl.org/mdtocs) | [JSFiddle](https://jsfiddle.net/remarkablemark/dr03pLxn/)
 
-```js
-const { mdtocs } = require('mdtocs');
-mdtocs('# Hello, World!'); // '- [Hello, World!](#hello-world)'
+## Quick Start
+
+CLI:
+
+```sh
+npx mdtocs README.md
 ```
 
-[Demo](https://b.remarkabl.org/mdtocs) | [JSFiddle](https://jsfiddle.net/remarkablemark/dr03pLxn/)
+Script:
+
+```js
+import { mdtocs } from 'mdtocs';
+mdtocs('# Hello, World!'); // '- [Hello, World!](#hello-world)'
+```
 
 ## Install
 
