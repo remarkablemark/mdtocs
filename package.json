@@ -24,9 +24,12 @@
       }
     }
   },
+  "bin": {
+    "mdtocs": "bin/mdtocs.js"
+  },
   "scripts": {
     "build": "tsdown",
-    "clean": "rm -rf cjs coverage esm umd",
+    "clean": "rm -rf bin cjs coverage esm umd",
     "lint": "eslint .",
     "lint:fix": "npm run lint -- --fix",
     "lint:package": "publint",
@@ -79,6 +82,7 @@
     "vitest": "5.1.2"
   },
   "files": [
+    "bin/",
     "cjs/",
     "esm/",
     "umd/"

@@ -30,6 +30,15 @@ export default defineConfig([
     dts: { sourcemap: true },
     sourcemap: true,
   },
+  {
+    entry: { mdtocs: 'src/bin.ts' },
+    format: 'cjs',
+    outDir: 'bin',
+    fixedExtension: false,
+    platform: 'node',
+    dts: false,
+    sourcemap: true,
+  },
   umd(),
   umd(true),
 ]);

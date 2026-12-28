@@ -78,6 +78,22 @@ If the first argument is not a string, then an error will be thrown:
 mdtocs(); // TypeError: First argument must be a string
 ```
 
+## CLI
+
+Generate a table of contents from a Markdown file or stdin:
+
+```sh
+npx mdtocs README.md
+npx mdtocs < README.md
+```
+
+Show help or the version:
+
+```sh
+npx mdtocs --help
+npx mdtocs --version
+```
+
 ## Testing
 
 Run tests with coverage:
