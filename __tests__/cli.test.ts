@@ -4,9 +4,10 @@ import { Readable } from 'node:stream';
 import pkg from '../package.json';
 import { type CliIO, runCli } from '../src/cli';
 
-function createIO(chunks: (string | Buffer)[] = []) {
+function createIO(chunks: (string | Buffer)[] = [], isTTY = false) {
   const output = { stdout: '', stderr: '' };
   const io: CliIO = {
+    isTTY,
     stdin: Readable.from(chunks),
     stdout: {
       write(chunk) {
@@ -49,6 +50,13 @@ describe('runCli', () => {
     expect(await runCli(['--unknown'], io)).toBe(1);
     expect(output.stdout).toBe('');
     expect(output.stderr).toBe('mdtocs: unknown option: --unknown\n');
+  });
+
+  it('shows usage and fails when no input is provided in a terminal', async () => {
+    const { io, output } = createIO([], true);
+    expect(await runCli([], io)).toBe(1);
+    expect(output.stdout).toBe('');
+    expect(output.stderr).toContain('Usage: mdtocs [file]');
   });
 
   it('reads Markdown from stdin when no file is provided', async () => {

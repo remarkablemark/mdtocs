@@ -4,6 +4,7 @@ import pkg from '../package.json';
 import { mdtocs } from './index';
 
 export interface CliIO {
+  isTTY?: boolean;
   stdin: AsyncIterable<string | Buffer>;
   stdout: { write(chunk: string): unknown };
   stderr: { write(chunk: string): unknown };
@@ -48,6 +49,11 @@ export async function runCli(args: string[], io: CliIO): Promise<number> {
 
   if (file !== undefined && file !== '-' && file.startsWith('-')) {
     io.stderr.write(`mdtocs: unknown option: ${file}\n`);
+    return 1;
+  }
+
+  if (file === undefined && io.isTTY) {
+    io.stderr.write(USAGE);
     return 1;
   }
 
