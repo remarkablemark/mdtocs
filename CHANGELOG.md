@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/remarkablemark/mdtocs/compare/v1.0.8...v1.1.0) (2026-12-27)
+
+
+### Features
+
+* export ESM ([#1156](https://github.com/remarkablemark/mdtocs/issues/1156)) ([7964048](https://github.com/remarkablemark/mdtocs/commit/79640487a0388f56a2b2b4b5b52985b9dace48b3))
+
 ## [1.0.8](https://github.com/remarkablemark/mdtocs/compare/v1.0.7...v1.0.8) (2026-12-27)
 
 
