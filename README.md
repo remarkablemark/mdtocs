@@ -28,6 +28,7 @@ Script:
 
 ```js
 import { mdtocs } from 'mdtocs';
+
 mdtocs('# Hello, World!'); // '- [Hello, World!](#hello-world)'
 ```
 
